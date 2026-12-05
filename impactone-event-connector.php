@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ImpactOne Event Connector
  * Description: Provides a normalized, public event feed for ImpactOne AI from EventPrime, The Events Calendar or Events Manager.
- * Version: 0.13.3
+ * Version: 0.13.4
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: ImpactOne AI
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.13.3' );
+define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.13.4' );
 define( 'IMPACTONE_EVENT_CONNECTOR_OPTION', 'impactone_event_connector_settings' );
 
 final class ImpactOne_Event_Connector {
@@ -1405,13 +1405,13 @@ final class ImpactOne_Event_Connector {
 		$current_step = ! $provider ? 1 : ( ! $has_credentials ? 2 : ( ! $feed_enabled ? 3 : 4 ) );
 		?>
 		<div class="wrap ioec-setup">
+			<?php if ( $is_local_url ) : ?>
+				<div class="notice notice-warning ioec-native-notice" role="alert"><p><strong><?php echo esc_html__( 'ImpactOne cannot reach this local site.', 'impactone-event-connector' ); ?></strong><br /><?php echo esc_html__( 'The event feed is available at', 'impactone-event-connector' ); ?> <code><?php echo esc_html( $rest_url ); ?></code><br /><?php echo esc_html__( 'Use public HTTPS staging or a secure HTTPS tunnel, then set its public hostname as the WordPress Site URL before verifying.', 'impactone-event-connector' ); ?></p></div>
+			<?php endif; ?>
 			<div class="ioec-page-heading">
 				<h1><?php echo esc_html__( 'ImpactOne Events', 'impactone-event-connector' ); ?></h1>
 				<div class="ioec-heading-meta"><span class="ioec-state <?php echo $is_local_url ? 'is-local' : ( $feed_enabled && $provider && $has_credentials ? 'is-ready' : '' ); ?>"><?php echo $is_local_url ? esc_html__( 'Local URL', 'impactone-event-connector' ) : ( $feed_enabled && $provider && $has_credentials ? esc_html__( 'Ready to verify', 'impactone-event-connector' ) : esc_html__( 'Setup needed', 'impactone-event-connector' ) ); ?></span><div class="ioec-account-links"><a href="https://impactoneai.com/pricing" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Compare plans', 'impactone-event-connector' ); ?></a><a href="https://impactoneai.com/workspace/knowledge" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Workspace, credits & API keys', 'impactone-event-connector' ); ?></a></div></div>
 			</div>
-			<?php if ( $is_local_url ) : ?>
-				<div class="notice notice-warning ioec-native-notice" role="alert"><p><strong><?php echo esc_html__( 'ImpactOne cannot reach this local site.', 'impactone-event-connector' ); ?></strong><br /><?php echo esc_html__( 'The event feed is available at', 'impactone-event-connector' ); ?> <code><?php echo esc_html( $rest_url ); ?></code><br /><?php echo esc_html__( 'Use public HTTPS staging or a secure HTTPS tunnel, then set its public hostname as the WordPress Site URL before verifying.', 'impactone-event-connector' ); ?></p></div>
-			<?php endif; ?>
 			<p class="ioec-intro"><?php echo esc_html__( 'Connect your event calendar to ImpactOne and share published event details.', 'impactone-event-connector' ); ?></p>
 			<?php $completed_steps = $provider ? 1 : 0; $completed_steps += $provider && $has_credentials ? 1 : 0; $completed_steps += $provider && $has_credentials && $feed_enabled ? 1 : 0; ?>
 			<section class="ioec-progress" aria-label="<?php echo esc_attr__( 'Connection progress', 'impactone-event-connector' ); ?>">
