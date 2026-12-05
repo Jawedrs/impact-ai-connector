@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ImpactOne Event Connector
  * Description: Provides a normalized, public event feed for ImpactOne AI from EventPrime, The Events Calendar or Events Manager.
- * Version: 0.12.8
+ * Version: 0.12.9
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: ImpactOne AI
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.12.8' );
+define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.12.9' );
 define( 'IMPACTONE_EVENT_CONNECTOR_OPTION', 'impactone_event_connector_settings' );
 
 final class ImpactOne_Event_Connector {
@@ -1238,8 +1238,6 @@ final class ImpactOne_Event_Connector {
 			.ioec-plan-card h2 { margin-bottom: 3px; }
 			.ioec-plan-card p { margin: 0; }
 			.ioec-plan-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
-			.ioec-plan-actions .button { min-height: 34px; display: inline-flex; align-items: center; }
-			.ioec-plan-actions .button-primary { background: #4f46c8; border-color: #4f46c8; }
 			.ioec-checklist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 14px 0 0; padding: 0; }
 			.ioec-checklist.ioec-step-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 			.ioec-checklist li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 9px; align-items: start; min-width: 0; margin: 0; padding: 10px; border: 1px solid #e6e8f0; border-radius: 8px; background: #fff; }
@@ -1250,8 +1248,7 @@ final class ImpactOne_Event_Connector {
 			.ioec-checklist p { margin: 0; color: #697184; font-size: 12px; line-height: 1.45; }
 			.ioec-step-detail { margin-top: 5px !important; }
 			.ioec-step-action { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
-			.ioec-local-note { margin-top: 9px !important; padding: 10px 12px; border: 1px solid #f0d89e; border-left: 3px solid #c18718; border-radius: 6px; background: #fff9eb; color: #59471f !important; }
-			.ioec-local-note code { overflow-wrap: anywhere; }
+			.ioec-native-notice code { overflow-wrap: anywhere; }
 			.ioec-panel { background: #fff; border: 1px solid #dfe2ec; border-radius: 10px; padding: 22px 24px; margin: 18px 0; box-shadow: 0 1px 2px rgba(23, 28, 52, .03); }
 			.ioec-panel > h2 { margin-top: 0; font-size: 19px; }
 			.ioec-credentials { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 100%; }
@@ -1423,6 +1420,9 @@ final class ImpactOne_Event_Connector {
 				<p class="ioec-intro"><?php echo esc_html__( 'Connect your event calendar, add your Workspace credentials, and verify the feed in ImpactOne.', 'impactone-event-connector' ); ?></p></div>
 				<span class="ioec-state <?php echo $is_local_url ? 'is-local' : ( $feed_enabled && $provider && $has_credentials ? 'is-ready' : '' ); ?>"><?php echo $is_local_url ? esc_html__( 'Local URL', 'impactone-event-connector' ) : ( $feed_enabled && $provider && $has_credentials ? esc_html__( 'Ready to verify', 'impactone-event-connector' ) : esc_html__( 'Setup needed', 'impactone-event-connector' ) ); ?></span>
 			</div>
+			<?php if ( $is_local_url ) : ?>
+				<div class="notice notice-warning ioec-native-notice" role="alert"><p><strong><?php echo esc_html__( 'ImpactOne cannot reach this local site.', 'impactone-event-connector' ); ?></strong><br /><?php echo esc_html__( 'The event feed is available at', 'impactone-event-connector' ); ?> <code><?php echo esc_html( $rest_url ); ?></code><br /><?php echo esc_html__( 'Use public HTTPS staging or a secure HTTPS tunnel, then set its public hostname as the WordPress Site URL before verifying.', 'impactone-event-connector' ); ?></p></div>
+			<?php endif; ?>
 			<div class="ioec-dashboard">
 				<section class="ioec-card ioec-connection-card">
 					<h2><?php echo esc_html__( 'Connection setup', 'impactone-event-connector' ); ?></h2>
@@ -1444,7 +1444,7 @@ final class ImpactOne_Event_Connector {
 						?><?php if ( '' !== $provider_action_url ) : ?><a class="button" href="<?php echo esc_url( $provider_action_url ); ?>"><?php echo esc_html( $provider_action_label ); ?></a><?php else : ?><span class="ioec-provider-unavailable"><?php echo esc_html( $provider_action_label ); ?></span><?php endif; ?><a class="ioec-provider-details" href="<?php echo esc_url( $provider_plugin['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Details', 'impactone-event-connector' ); ?></a><?php endforeach; ?></div><?php endif; ?></div></li>
 						<li class="<?php echo $has_credentials ? 'is-done' : ( 2 === $current_step ? 'is-current' : '' ); ?>"><span class="ioec-checkmark" aria-hidden="true"><?php echo $has_credentials ? '✓' : '2'; ?></span><div><strong><?php echo esc_html__( 'Add Workspace keys', 'impactone-event-connector' ); ?></strong><p><?php echo esc_html( $credential_status ); ?></p><?php if ( 2 === $current_step ) : ?><p class="ioec-step-detail"><?php echo esc_html( $next_body ); ?></p><div class="ioec-step-action"><a class="button" href="<?php echo esc_url( $next_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $next_link ); ?></a></div><?php endif; ?></div></li>
 						<li class="<?php echo $feed_enabled && $has_credentials && $provider ? 'is-done' : ( 3 === $current_step ? 'is-current' : '' ); ?>"><span class="ioec-checkmark" aria-hidden="true"><?php echo $feed_enabled && $has_credentials && $provider ? '✓' : '3'; ?></span><div><strong><?php echo esc_html__( 'Enable the event feed', 'impactone-event-connector' ); ?></strong><p><?php echo esc_html( $feed_status ); ?></p><?php if ( 3 === $current_step ) : ?><p class="ioec-step-detail"><?php echo esc_html( $next_body ); ?></p><div class="ioec-step-action"><a class="button" href="#ioec-enable-feed"><?php echo esc_html( $next_link ); ?></a></div><?php endif; ?></div></li>
-						<li class="<?php echo 4 === $current_step ? 'is-current' : ''; ?>"><span class="ioec-checkmark" aria-hidden="true">4</span><div><strong><?php echo esc_html__( 'Verify in ImpactOne', 'impactone-event-connector' ); ?></strong><p><?php echo esc_html( $verify_status ); ?></p><?php if ( 4 === $current_step && $is_local_url ) : ?><p class="ioec-local-note"><strong><?php echo esc_html__( 'ImpactOne cannot reach this local URL:', 'impactone-event-connector' ); ?></strong> <code><?php echo esc_html( $rest_url ); ?></code><br /><?php echo esc_html( $next_body ); ?></p><?php elseif ( 4 === $current_step ) : ?><p class="ioec-step-detail"><?php echo esc_html( $next_body ); ?></p><div class="ioec-step-action"><a class="button" href="<?php echo esc_url( $next_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $next_link ); ?></a></div><?php endif; ?></div></li>
+						<li class="<?php echo 4 === $current_step ? 'is-current' : ''; ?>"><span class="ioec-checkmark" aria-hidden="true">4</span><div><strong><?php echo esc_html__( 'Verify in ImpactOne', 'impactone-event-connector' ); ?></strong><p><?php echo esc_html( $verify_status ); ?></p><?php if ( 4 === $current_step && ! $is_local_url ) : ?><p class="ioec-step-detail"><?php echo esc_html( $next_body ); ?></p><div class="ioec-step-action"><a class="button" href="<?php echo esc_url( $next_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $next_link ); ?></a></div><?php endif; ?></div></li>
 					</ol>
 				</section>
 				<section class="ioec-card ioec-plan-card">

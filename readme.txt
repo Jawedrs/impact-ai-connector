@@ -3,7 +3,7 @@ Contributors: impactoneai
 Tags: events, eventprime, the events calendar, events manager, ai, connector
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 0.12.8
+Stable tag: 0.12.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,10 @@ The normalized event schema includes IDs, title, description, start/end times, t
 * No API secret is embedded in a visitor's browser.
 
 == Changelog ==
+
+= 0.12.9 =
+* Show local URL blockers as native WordPress warning notices above the setup flow.
+* Use WordPress native button colors consistently across the settings page.
 
 = 0.12.8 =
 * Balance the completed setup steps across the full row while verification is active.
