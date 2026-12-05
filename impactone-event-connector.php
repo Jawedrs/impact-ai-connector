@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ImpactOne Event Connector
  * Description: Provides a normalized, public event feed for ImpactOne AI from EventPrime, The Events Calendar or Events Manager.
- * Version: 0.12.7
+ * Version: 0.12.8
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: ImpactOne AI
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.12.7' );
+define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.12.8' );
 define( 'IMPACTONE_EVENT_CONNECTOR_OPTION', 'impactone_event_connector_settings' );
 
 final class ImpactOne_Event_Connector {
@@ -1241,6 +1241,7 @@ final class ImpactOne_Event_Connector {
 			.ioec-plan-actions .button { min-height: 34px; display: inline-flex; align-items: center; }
 			.ioec-plan-actions .button-primary { background: #4f46c8; border-color: #4f46c8; }
 			.ioec-checklist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 14px 0 0; padding: 0; }
+			.ioec-checklist.ioec-step-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 			.ioec-checklist li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 9px; align-items: start; min-width: 0; margin: 0; padding: 10px; border: 1px solid #e6e8f0; border-radius: 8px; background: #fff; }
 			.ioec-checklist li.is-current { grid-column: 1 / -1; grid-template-columns: 28px minmax(0, 1fr); margin: 0; padding: 14px; border-color: #d9d5fa; background: #f8f7ff; box-shadow: none; }
 			.ioec-checkmark { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: #f0f1f6; color: #697184; font-size: 12px; font-weight: 700; }
@@ -1425,7 +1426,7 @@ final class ImpactOne_Event_Connector {
 			<div class="ioec-dashboard">
 				<section class="ioec-card ioec-connection-card">
 					<h2><?php echo esc_html__( 'Connection setup', 'impactone-event-connector' ); ?></h2>
-					<ol class="ioec-checklist" aria-label="<?php echo esc_attr__( 'Connection setup checklist', 'impactone-event-connector' ); ?>">
+					<ol class="ioec-checklist ioec-step-<?php echo esc_attr( (string) $current_step ); ?>" aria-label="<?php echo esc_attr__( 'Connection setup checklist', 'impactone-event-connector' ); ?>">
 						<li class="<?php echo $provider ? 'is-done' : ( 1 === $current_step ? 'is-current' : '' ); ?>"><span class="ioec-checkmark" aria-hidden="true"><?php echo $provider ? '✓' : '1'; ?></span><div><strong><?php echo esc_html__( 'Connect an events plugin', 'impactone-event-connector' ); ?></strong><p><?php echo esc_html( $provider_status ); ?></p><?php if ( 1 === $current_step ) : ?><p class="ioec-step-detail"><?php echo esc_html( $next_body ); ?></p><div class="ioec-step-action"><?php foreach ( $provider_catalog as $provider_plugin ) : ?><?php if ( $provider_plugin['active'] ) { continue; } ?><?php
 							if ( $provider_plugin['installed_file'] && current_user_can( 'activate_plugin', $provider_plugin['installed_file'] ) ) {
 								$provider_action_url   = wp_nonce_url( add_query_arg( array( 'action' => 'activate', 'plugin' => $provider_plugin['installed_file'] ), self_admin_url( 'plugins.php' ) ), 'activate-plugin_' . $provider_plugin['installed_file'] );
