@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ImpactOne Event Connector
  * Description: Provides a normalized, public event feed for ImpactOne AI from EventPrime, The Events Calendar or Events Manager.
- * Version: 0.13.4
+ * Version: 0.13.5
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: ImpactOne AI
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.13.4' );
+define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.13.5' );
 define( 'IMPACTONE_EVENT_CONNECTOR_OPTION', 'impactone_event_connector_settings' );
 
 final class ImpactOne_Event_Connector {
@@ -1235,17 +1235,16 @@ final class ImpactOne_Event_Connector {
 			.ioec-account-links { display: flex; justify-content: flex-end; gap: 12px; font-size: 12px; white-space: nowrap; }
 			.ioec-native-notice { display: block !important; clear: both !important; float: none !important; position: relative; width: 100%; max-width: 780px; box-sizing: border-box; margin: 8px 0 14px !important; }
 			.ioec-native-notice p { line-height: 1.5; }
-			.ioec-progress { margin: 14px 0 16px; padding: 0 0 14px; border-bottom: 1px solid #dfe2ec; }
-			.ioec-progress-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 12px; color: #737b8b; font-size: 11px; }
+			.ioec-progress { max-width: 780px; margin: 18px 0 20px; padding: 0 0 14px; border-bottom: 1px solid #dfe2ec; }
+			.ioec-progress-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; color: #737b8b; font-size: 11px; }
 			.ioec-progress-heading strong { color: #272b3e; font-size: 13px; }
-			.ioec-stepper { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-			.ioec-stepper::before { position: absolute; top: 10px; right: 12.5%; left: 12.5%; height: 1px; background: #dfe2ec; content: ""; }
-			.ioec-stepper li { position: relative; display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 5px; color: #798092; font-size: 11px; text-align: center; }
-			.ioec-stepper li.is-current { color: #24283a; font-weight: 600; }
+			.ioec-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
+			.ioec-stepper li { min-width: 0; color: #798092; font-size: 10px; line-height: 1.35; }
+			.ioec-stepper li.is-current { color: #24283a; font-weight: 700; }
 			.ioec-stepper li.is-done { color: #4f46bd; }
-			.ioec-stepper-marker { z-index: 1; display: grid; width: 20px; height: 20px; place-items: center; border: 1px solid #dfe2ec; border-radius: 50%; background: #fff; color: #798092; font-size: 10px; font-weight: 700; }
-			.ioec-stepper li.is-done .ioec-stepper-marker { border-color: #514bc1; background: #514bc1; color: #fff; }
-			.ioec-stepper li.is-current .ioec-stepper-marker { border: 2px solid #514bc1; color: #514bc1; }
+			.ioec-progress-segments { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 7px; }
+			.ioec-progress-segments span { height: 4px; border-radius: 2px; background: #dfe2ec; }
+			.ioec-progress-segments span.is-done { background: #514bc1; }
 			.ioec-current-action { margin: -2px 0 12px; color: #596174; font-size: 12px; }
 			.ioec-current-action p { margin: 0 0 8px; }
 			.ioec-current-action .button { margin-right: 8px; }
@@ -1268,7 +1267,7 @@ final class ImpactOne_Event_Connector {
 			.ioec-feed-toggle { display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; }
 			.ioec-feed-toggle input { margin-top: 5px; }
 			@media (max-width: 760px) { .ioec-page-heading h1 { white-space: normal; } .ioec-heading-meta { align-items: flex-start; flex-direction: column; gap: 8px; } .ioec-account-links { justify-content: flex-start; white-space: normal; } .ioec-credentials { grid-template-columns: 1fr; } .ioec-panel { padding: 18px; } }
-			@media (max-width: 600px) { .ioec-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; } .ioec-stepper::before { display: none; } .ioec-progress-heading { align-items: flex-start; flex-direction: column; gap: 4px; } .ioec-account-links { justify-content: flex-start; flex-wrap: wrap; } }
+			@media (max-width: 600px) { .ioec-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; } .ioec-progress-segments { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ioec-progress-heading { align-items: flex-start; } .ioec-account-links { justify-content: flex-start; flex-wrap: wrap; } }
 		' );
 		wp_add_inline_script(
 			'impactone-event-connector-admin',
@@ -1415,12 +1414,15 @@ final class ImpactOne_Event_Connector {
 			<p class="ioec-intro"><?php echo esc_html__( 'Connect your event calendar to ImpactOne and share published event details.', 'impactone-event-connector' ); ?></p>
 			<?php $completed_steps = $provider ? 1 : 0; $completed_steps += $provider && $has_credentials ? 1 : 0; $completed_steps += $provider && $has_credentials && $feed_enabled ? 1 : 0; ?>
 			<section class="ioec-progress" aria-label="<?php echo esc_attr__( 'Connection progress', 'impactone-event-connector' ); ?>">
-				<div class="ioec-progress-heading"><strong><?php echo esc_html__( 'Connection progress', 'impactone-event-connector' ); ?></strong><span><?php echo esc_html( sprintf( __( '%1$d of 4 steps complete', 'impactone-event-connector' ), $completed_steps ) ); ?></span></div>
+				<div class="ioec-progress-heading"><strong><?php echo esc_html__( 'Connection progress', 'impactone-event-connector' ); ?></strong><span><?php echo esc_html( sprintf( __( '%1$d / 4 complete', 'impactone-event-connector' ), $completed_steps ) ); ?></span></div>
+				<div class="ioec-progress-segments" role="progressbar" aria-label="<?php echo esc_attr__( 'Connection setup completion', 'impactone-event-connector' ); ?>" aria-valuemin="0" aria-valuemax="4" aria-valuenow="<?php echo esc_attr( (string) $completed_steps ); ?>">
+					<?php for ( $segment = 1; $segment <= 4; $segment++ ) : ?><span class="<?php echo $segment <= $completed_steps ? 'is-done' : ''; ?>"></span><?php endfor; ?>
+				</div>
 				<ol class="ioec-stepper">
-					<li class="<?php echo $provider ? 'is-done' : ( 1 === $current_step ? 'is-current' : '' ); ?>"><span class="ioec-stepper-marker" aria-hidden="true"><?php echo $provider ? '✓' : '1'; ?></span><?php echo esc_html__( 'Events plugin', 'impactone-event-connector' ); ?></li>
-					<li class="<?php echo $has_credentials ? 'is-done' : ( 2 === $current_step ? 'is-current' : '' ); ?>"><span class="ioec-stepper-marker" aria-hidden="true"><?php echo $has_credentials ? '✓' : '2'; ?></span><?php echo esc_html__( 'Workspace keys', 'impactone-event-connector' ); ?></li>
-					<li class="<?php echo $feed_enabled && $has_credentials && $provider ? 'is-done' : ( 3 === $current_step ? 'is-current' : '' ); ?>"><span class="ioec-stepper-marker" aria-hidden="true"><?php echo $feed_enabled && $has_credentials && $provider ? '✓' : '3'; ?></span><?php echo esc_html__( 'Event feed', 'impactone-event-connector' ); ?></li>
-					<li class="<?php echo 4 === $current_step ? 'is-current' : ''; ?>"><span class="ioec-stepper-marker" aria-hidden="true">4</span><?php echo esc_html__( 'Verify in ImpactOne', 'impactone-event-connector' ); ?></li>
+					<li class="<?php echo $provider ? 'is-done' : ( 1 === $current_step ? 'is-current' : '' ); ?>"><?php echo esc_html__( 'Events plugin', 'impactone-event-connector' ); ?></li>
+					<li class="<?php echo $has_credentials ? 'is-done' : ( 2 === $current_step ? 'is-current' : '' ); ?>"><?php echo esc_html__( 'Workspace keys', 'impactone-event-connector' ); ?></li>
+					<li class="<?php echo $feed_enabled && $has_credentials && $provider ? 'is-done' : ( 3 === $current_step ? 'is-current' : '' ); ?>"><?php echo esc_html__( 'Event feed', 'impactone-event-connector' ); ?></li>
+					<li class="<?php echo 4 === $current_step ? 'is-current' : ''; ?>" <?php echo 4 === $current_step ? 'aria-current="step"' : ''; ?>><?php echo esc_html__( 'Verify in ImpactOne', 'impactone-event-connector' ); ?></li>
 				</ol>
 			</section>
 			<?php if ( 1 === $current_step ) : ?>
