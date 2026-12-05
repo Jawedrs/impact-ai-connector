@@ -3,7 +3,7 @@ Contributors: impactoneai
 Tags: events, eventprime, the events calendar, events manager, ai, connector
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 0.13.2
+Stable tag: 0.13.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,10 @@ The normalized event schema includes IDs, title, description, start/end times, t
 * No API secret is embedded in a visitor's browser.
 
 == Changelog ==
+
+= 0.13.3 =
+* Put the page title, account links, and local URL notice into explicit vertical blocks.
+* Prevent theme/admin flex rules from squeezing or overlapping the heading and notice.
 
 = 0.13.2 =
 * Prevent the page heading and local warning from colliding in narrow admin viewports.
