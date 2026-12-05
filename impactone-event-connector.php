@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ImpactOne Event Connector
  * Description: Provides a normalized, public event feed for ImpactOne AI from EventPrime, The Events Calendar or Events Manager.
- * Version: 0.13.1
+ * Version: 0.13.2
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: ImpactOne AI
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.13.1' );
+define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.13.2' );
 define( 'IMPACTONE_EVENT_CONNECTOR_OPTION', 'impactone_event_connector_settings' );
 
 final class ImpactOne_Event_Connector {
@@ -1221,9 +1221,10 @@ final class ImpactOne_Event_Connector {
 		wp_register_style( 'impactone-event-connector-admin', false, array(), IMPACTONE_EVENT_CONNECTOR_VERSION );
 		wp_enqueue_style( 'impactone-event-connector-admin' );
 		wp_add_inline_style( 'impactone-event-connector-admin', '
-			.ioec-setup { max-width: 1000px; margin-top: 22px; padding-top: 8px; color: #20233b; }
+			.ioec-setup { display: block; max-width: 1000px; margin-top: 22px; padding-top: 8px; color: #20233b; }
 			.ioec-page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
-			.ioec-heading-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+			.ioec-page-heading h1 { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
+			.ioec-heading-meta { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; gap: 10px; }
 			.ioec-setup h1 { color: #191b2b; font-size: 26px; letter-spacing: -.02em; line-height: 1.2; margin: 5px 0 6px; }
 			.ioec-intro { max-width: 580px; color: #626b7f; font-size: 13px; line-height: 1.55; margin: 0 0 10px; }
 			.ioec-state { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: #626b7f; font-size: 12px; font-weight: 600; }
@@ -1231,8 +1232,8 @@ final class ImpactOne_Event_Connector {
 			.ioec-state.is-ready::before { background: #16834b; }
 			.ioec-state.is-local { color: #765719; }
 			.ioec-state.is-local::before { background: #c18718; }
-			.ioec-account-links { display: flex; justify-content: flex-end; gap: 12px; font-size: 12px; }
-			.ioec-native-notice { max-width: 780px; margin: 12px 0 16px; }
+			.ioec-account-links { display: flex; justify-content: flex-end; gap: 12px; font-size: 12px; white-space: nowrap; }
+			.ioec-native-notice { display: block; clear: both; float: none; position: static; width: 100%; max-width: 780px; box-sizing: border-box; margin: 12px 0 16px; }
 			.ioec-native-notice p { line-height: 1.5; }
 			.ioec-progress { margin: 14px 0 16px; padding: 0 0 14px; border-bottom: 1px solid #dfe2ec; }
 			.ioec-progress-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 12px; color: #737b8b; font-size: 11px; }
@@ -1266,7 +1267,7 @@ final class ImpactOne_Event_Connector {
 			.ioec-advanced-content h2 { margin-top: 24px; }
 			.ioec-feed-toggle { display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; }
 			.ioec-feed-toggle input { margin-top: 5px; }
-			@media (max-width: 760px) { .ioec-page-heading { flex-direction: column; gap: 8px; } .ioec-heading-meta { align-items: flex-start; } .ioec-credentials { grid-template-columns: 1fr; } .ioec-panel { padding: 18px; } }
+			@media (max-width: 760px) { .ioec-page-heading { flex-direction: column; gap: 8px; } .ioec-page-heading h1 { white-space: normal; } .ioec-heading-meta { align-items: flex-start; } .ioec-account-links { white-space: normal; } .ioec-credentials { grid-template-columns: 1fr; } .ioec-panel { padding: 18px; } }
 			@media (max-width: 600px) { .ioec-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; } .ioec-stepper::before { display: none; } .ioec-progress-heading { align-items: flex-start; flex-direction: column; gap: 4px; } .ioec-account-links { justify-content: flex-start; flex-wrap: wrap; } }
 		' );
 		wp_add_inline_script(
@@ -1408,10 +1409,10 @@ final class ImpactOne_Event_Connector {
 				<h1><?php echo esc_html__( 'ImpactOne Events', 'impactone-event-connector' ); ?></h1>
 				<div class="ioec-heading-meta"><span class="ioec-state <?php echo $is_local_url ? 'is-local' : ( $feed_enabled && $provider && $has_credentials ? 'is-ready' : '' ); ?>"><?php echo $is_local_url ? esc_html__( 'Local URL', 'impactone-event-connector' ) : ( $feed_enabled && $provider && $has_credentials ? esc_html__( 'Ready to verify', 'impactone-event-connector' ) : esc_html__( 'Setup needed', 'impactone-event-connector' ) ); ?></span><div class="ioec-account-links"><a href="https://impactoneai.com/pricing" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Compare plans', 'impactone-event-connector' ); ?></a><a href="https://impactoneai.com/workspace/knowledge" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Workspace, credits & API keys', 'impactone-event-connector' ); ?></a></div></div>
 			</div>
-			<p class="ioec-intro"><?php echo esc_html__( 'Connect your event calendar, add your Workspace credentials, and verify the feed in ImpactOne.', 'impactone-event-connector' ); ?></p>
 			<?php if ( $is_local_url ) : ?>
 				<div class="notice notice-warning ioec-native-notice" role="alert"><p><strong><?php echo esc_html__( 'ImpactOne cannot reach this local site.', 'impactone-event-connector' ); ?></strong><br /><?php echo esc_html__( 'The event feed is available at', 'impactone-event-connector' ); ?> <code><?php echo esc_html( $rest_url ); ?></code><br /><?php echo esc_html__( 'Use public HTTPS staging or a secure HTTPS tunnel, then set its public hostname as the WordPress Site URL before verifying.', 'impactone-event-connector' ); ?></p></div>
 			<?php endif; ?>
+			<p class="ioec-intro"><?php echo esc_html__( 'Connect your event calendar, add your Workspace credentials, and verify the feed in ImpactOne.', 'impactone-event-connector' ); ?></p>
 			<?php $completed_steps = $provider ? 1 : 0; $completed_steps += $provider && $has_credentials ? 1 : 0; $completed_steps += $provider && $has_credentials && $feed_enabled ? 1 : 0; ?>
 			<section class="ioec-progress" aria-label="<?php echo esc_attr__( 'Connection progress', 'impactone-event-connector' ); ?>">
 				<div class="ioec-progress-heading"><strong><?php echo esc_html__( 'Connection progress', 'impactone-event-connector' ); ?></strong><span><?php echo esc_html( sprintf( __( '%1$d of 4 steps complete', 'impactone-event-connector' ), $completed_steps ) ); ?></span></div>
