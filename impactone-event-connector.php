@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ImpactOne Event Connector
  * Description: Provides a normalized, public event feed for ImpactOne AI from EventPrime, The Events Calendar or Events Manager.
- * Version: 0.12.6
+ * Version: 0.12.7
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: ImpactOne AI
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.12.6' );
+define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.12.7' );
 define( 'IMPACTONE_EVENT_CONNECTOR_OPTION', 'impactone_event_connector_settings' );
 
 final class ImpactOne_Event_Connector {
@@ -1221,7 +1221,7 @@ final class ImpactOne_Event_Connector {
 		wp_register_style( 'impactone-event-connector-admin', false, array(), IMPACTONE_EVENT_CONNECTOR_VERSION );
 		wp_enqueue_style( 'impactone-event-connector-admin' );
 		wp_add_inline_style( 'impactone-event-connector-admin', '
-			.ioec-setup { max-width: 1240px; padding-top: 12px; color: #20233b; }
+			.ioec-setup { max-width: 1240px; margin-top: 22px; padding-top: 8px; color: #20233b; }
 			.ioec-page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
 			.ioec-setup h1 { color: #191b2b; font-size: 28px; letter-spacing: -0.025em; line-height: 1.2; margin: 5px 0 7px; }
 			.ioec-intro { max-width: 680px; color: #626b7f; font-size: 14px; line-height: 1.6; margin: 0 0 22px; }
@@ -1229,20 +1229,20 @@ final class ImpactOne_Event_Connector {
 			.ioec-state { white-space: nowrap; margin-top: 18px; border-radius: 999px; padding: 6px 11px; background: #f2f0e8; color: #625c46; font-size: 12px; font-weight: 600; }
 			.ioec-state.is-ready { background: #eeedff; color: #443db0; }
 			.ioec-state.is-local { background: #fff2d5; color: #765719; }
-			.ioec-dashboard { display: grid; grid-template-columns: minmax(0, 1fr) 290px; align-items: start; gap: 16px; margin: 18px 0; }
+			.ioec-dashboard { display: flex; flex-direction: column; gap: 12px; margin: 18px 0; }
 			.ioec-card { background: #fff; border: 1px solid #dfe2ec; border-radius: 10px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(23, 28, 52, .03); }
 			.ioec-connection-card { border-top: 3px solid #514bc1; padding-top: 17px; }
 			.ioec-card h2 { color: #22243a; font-size: 16px; margin: 0 0 4px; letter-spacing: -.01em; }
 			.ioec-card p { color: #596174; line-height: 1.5; margin: 0 0 12px; }
-			.ioec-plan-card { border-color: #e2defb; background: linear-gradient(145deg, #fbfaff 0%, #f6f4ff 100%); }
-			.ioec-plan-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-top: 12px; }
+			.ioec-plan-card { display: flex; align-items: center; justify-content: space-between; gap: 22px; border-color: #e2defb; background: #f8f7ff; padding-top: 16px; padding-bottom: 16px; }
+			.ioec-plan-card h2 { margin-bottom: 3px; }
+			.ioec-plan-card p { margin: 0; }
+			.ioec-plan-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
 			.ioec-plan-actions .button { min-height: 34px; display: inline-flex; align-items: center; }
 			.ioec-plan-actions .button-primary { background: #4f46c8; border-color: #4f46c8; }
-			.ioec-checklist { list-style: none; margin: 14px 0 0; padding: 0; }
-			.ioec-checklist li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; margin: 0; padding: 10px 0; }
-			.ioec-checklist li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 37px; bottom: -10px; border-left: 1px solid #e0e2eb; }
-			.ioec-checklist li.is-current { margin: 5px -12px; padding: 12px; border: 1px solid #dedbfa; border-radius: 9px; background: #f8f7ff; box-shadow: 0 2px 8px rgba(72, 64, 170, .05); }
-			.ioec-checklist li.is-current::after { left: 24px; }
+			.ioec-checklist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 14px 0 0; padding: 0; }
+			.ioec-checklist li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 9px; align-items: start; min-width: 0; margin: 0; padding: 10px; border: 1px solid #e6e8f0; border-radius: 8px; background: #fff; }
+			.ioec-checklist li.is-current { grid-column: 1 / -1; grid-template-columns: 28px minmax(0, 1fr); margin: 0; padding: 14px; border-color: #d9d5fa; background: #f8f7ff; box-shadow: none; }
 			.ioec-checkmark { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: #f0f1f6; color: #697184; font-size: 12px; font-weight: 700; }
 			.ioec-checklist li.is-done .ioec-checkmark { background: #eeedff; color: #4c45bd; }
 			.ioec-checklist strong { display: block; color: #25253e; font-size: 13px; margin: 2px 0; }
@@ -1253,7 +1253,7 @@ final class ImpactOne_Event_Connector {
 			.ioec-local-note code { overflow-wrap: anywhere; }
 			.ioec-panel { background: #fff; border: 1px solid #dfe2ec; border-radius: 10px; padding: 22px 24px; margin: 18px 0; box-shadow: 0 1px 2px rgba(23, 28, 52, .03); }
 			.ioec-panel > h2 { margin-top: 0; font-size: 19px; }
-			.ioec-credentials { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 850px; }
+			.ioec-credentials { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 100%; }
 			.ioec-field label { display: block; font-weight: 600; margin-bottom: 6px; }
 			.ioec-field input { width: 100%; max-width: none; min-height: 40px; }
 			.ioec-field .button { margin-top: 7px; }
@@ -1268,9 +1268,9 @@ final class ImpactOne_Event_Connector {
 			.ioec-feed-toggle input { margin-top: 5px; }
 			.ioec-provider-details { align-self: center; color: #514bc1; font-size: 12px; }
 			.ioec-provider-unavailable { align-self: center; color: #687084; font-size: 12px; }
-			@media (max-width: 900px) { .ioec-dashboard { grid-template-columns: 1fr; } .ioec-plan-actions { flex-direction: row; flex-wrap: wrap; } }
-			@media (max-width: 760px) { .ioec-credentials { grid-template-columns: 1fr; } .ioec-card, .ioec-panel { padding: 18px; } }
-			@media (max-width: 600px) { .ioec-page-heading { display: block; } .ioec-state { display: inline-block; margin: 0 0 12px; } }
+			@media (max-width: 1000px) { .ioec-checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ioec-checklist li.is-current { grid-column: 1 / -1; } }
+			@media (max-width: 760px) { .ioec-credentials { grid-template-columns: 1fr; } .ioec-card, .ioec-panel { padding: 18px; } .ioec-plan-card { align-items: flex-start; flex-direction: column; gap: 12px; } .ioec-plan-actions { flex-wrap: wrap; } }
+			@media (max-width: 600px) { .ioec-page-heading { display: block; } .ioec-state { display: inline-block; margin: 0 0 12px; } .ioec-checklist { grid-template-columns: 1fr; } .ioec-checklist li.is-current { grid-column: auto; } }
 		' );
 		wp_add_inline_script(
 			'impactone-event-connector-admin',
