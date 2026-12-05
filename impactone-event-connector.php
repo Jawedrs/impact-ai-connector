@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ImpactOne Event Connector
  * Description: Provides a normalized, public event feed for ImpactOne AI from EventPrime, The Events Calendar or Events Manager.
- * Version: 0.12.5
+ * Version: 0.12.6
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: ImpactOne AI
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.12.5' );
+define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.12.6' );
 define( 'IMPACTONE_EVENT_CONNECTOR_OPTION', 'impactone_event_connector_settings' );
 
 final class ImpactOne_Event_Connector {
@@ -1221,7 +1221,7 @@ final class ImpactOne_Event_Connector {
 		wp_register_style( 'impactone-event-connector-admin', false, array(), IMPACTONE_EVENT_CONNECTOR_VERSION );
 		wp_enqueue_style( 'impactone-event-connector-admin' );
 		wp_add_inline_style( 'impactone-event-connector-admin', '
-			.ioec-setup { max-width: 1240px; color: #20233b; }
+			.ioec-setup { max-width: 1240px; padding-top: 12px; color: #20233b; }
 			.ioec-page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
 			.ioec-setup h1 { color: #191b2b; font-size: 28px; letter-spacing: -0.025em; line-height: 1.2; margin: 5px 0 7px; }
 			.ioec-intro { max-width: 680px; color: #626b7f; font-size: 14px; line-height: 1.6; margin: 0 0 22px; }
@@ -1410,7 +1410,7 @@ final class ImpactOne_Event_Connector {
 		$feed_status       = $feed_enabled ? __( 'Feed enabled', 'impactone-event-connector' ) : __( 'Turn on the feed and save', 'impactone-event-connector' );
 		$verify_status     = $feed_enabled && $has_credentials && $provider ? __( 'Ready for verification', 'impactone-event-connector' ) : __( 'Available after the steps above', 'impactone-event-connector' );
 		if ( $is_local_url && 4 === $current_step ) {
-			$next_body     = __( 'ImpactOne cannot reach the current REST URL. Use public HTTPS staging, or configure a secure HTTPS tunnel and set its public hostname as the WordPress Site URL.', 'impactone-event-connector' );
+			$next_body     = __( 'Use public HTTPS staging, or configure a secure HTTPS tunnel and set its public hostname as the WordPress Site URL.', 'impactone-event-connector' );
 			$next_url      = '';
 			$next_link     = '';
 			$verify_status = __( 'Waiting for a public HTTPS URL', 'impactone-event-connector' );
