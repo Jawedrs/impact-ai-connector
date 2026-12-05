@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ImpactOne Event Connector
  * Description: Provides a normalized, public event feed for ImpactOne AI from EventPrime, The Events Calendar or Events Manager.
- * Version: 0.12.3
+ * Version: 0.12.5
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: ImpactOne AI
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.12.3' );
+define( 'IMPACTONE_EVENT_CONNECTOR_VERSION', '0.12.5' );
 define( 'IMPACTONE_EVENT_CONNECTOR_OPTION', 'impactone_event_connector_settings' );
 
 final class ImpactOne_Event_Connector {
@@ -1218,6 +1218,60 @@ final class ImpactOne_Event_Connector {
 		}
 		wp_register_script( 'impactone-event-connector-admin', false, array(), IMPACTONE_EVENT_CONNECTOR_VERSION, true );
 		wp_enqueue_script( 'impactone-event-connector-admin' );
+		wp_register_style( 'impactone-event-connector-admin', false, array(), IMPACTONE_EVENT_CONNECTOR_VERSION );
+		wp_enqueue_style( 'impactone-event-connector-admin' );
+		wp_add_inline_style( 'impactone-event-connector-admin', '
+			.ioec-setup { max-width: 1240px; color: #20233b; }
+			.ioec-page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+			.ioec-setup h1 { color: #191b2b; font-size: 28px; letter-spacing: -0.025em; line-height: 1.2; margin: 5px 0 7px; }
+			.ioec-intro { max-width: 680px; color: #626b7f; font-size: 14px; line-height: 1.6; margin: 0 0 22px; }
+			.ioec-eyebrow { color: #514bc1; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+			.ioec-state { white-space: nowrap; margin-top: 18px; border-radius: 999px; padding: 6px 11px; background: #f2f0e8; color: #625c46; font-size: 12px; font-weight: 600; }
+			.ioec-state.is-ready { background: #eeedff; color: #443db0; }
+			.ioec-state.is-local { background: #fff2d5; color: #765719; }
+			.ioec-dashboard { display: grid; grid-template-columns: minmax(0, 1fr) 290px; align-items: start; gap: 16px; margin: 18px 0; }
+			.ioec-card { background: #fff; border: 1px solid #dfe2ec; border-radius: 10px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(23, 28, 52, .03); }
+			.ioec-connection-card { border-top: 3px solid #514bc1; padding-top: 17px; }
+			.ioec-card h2 { color: #22243a; font-size: 16px; margin: 0 0 4px; letter-spacing: -.01em; }
+			.ioec-card p { color: #596174; line-height: 1.5; margin: 0 0 12px; }
+			.ioec-plan-card { border-color: #e2defb; background: linear-gradient(145deg, #fbfaff 0%, #f6f4ff 100%); }
+			.ioec-plan-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-top: 12px; }
+			.ioec-plan-actions .button { min-height: 34px; display: inline-flex; align-items: center; }
+			.ioec-plan-actions .button-primary { background: #4f46c8; border-color: #4f46c8; }
+			.ioec-checklist { list-style: none; margin: 14px 0 0; padding: 0; }
+			.ioec-checklist li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; margin: 0; padding: 10px 0; }
+			.ioec-checklist li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 37px; bottom: -10px; border-left: 1px solid #e0e2eb; }
+			.ioec-checklist li.is-current { margin: 5px -12px; padding: 12px; border: 1px solid #dedbfa; border-radius: 9px; background: #f8f7ff; box-shadow: 0 2px 8px rgba(72, 64, 170, .05); }
+			.ioec-checklist li.is-current::after { left: 24px; }
+			.ioec-checkmark { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: #f0f1f6; color: #697184; font-size: 12px; font-weight: 700; }
+			.ioec-checklist li.is-done .ioec-checkmark { background: #eeedff; color: #4c45bd; }
+			.ioec-checklist strong { display: block; color: #25253e; font-size: 13px; margin: 2px 0; }
+			.ioec-checklist p { margin: 0; color: #697184; font-size: 12px; line-height: 1.45; }
+			.ioec-step-detail { margin-top: 5px !important; }
+			.ioec-step-action { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
+			.ioec-local-note { margin-top: 9px !important; padding: 10px 12px; border: 1px solid #f0d89e; border-left: 3px solid #c18718; border-radius: 6px; background: #fff9eb; color: #59471f !important; }
+			.ioec-local-note code { overflow-wrap: anywhere; }
+			.ioec-panel { background: #fff; border: 1px solid #dfe2ec; border-radius: 10px; padding: 22px 24px; margin: 18px 0; box-shadow: 0 1px 2px rgba(23, 28, 52, .03); }
+			.ioec-panel > h2 { margin-top: 0; font-size: 19px; }
+			.ioec-credentials { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 850px; }
+			.ioec-field label { display: block; font-weight: 600; margin-bottom: 6px; }
+			.ioec-field input { width: 100%; max-width: none; min-height: 40px; }
+			.ioec-field .button { margin-top: 7px; }
+			.ioec-credential-note { color: #596174; line-height: 1.55; }
+			.ioec-legacy { border-top: 1px solid #e2e5ed; margin-top: 20px; padding-top: 15px; }
+			.ioec-legacy summary, .ioec-advanced summary { cursor: pointer; font-weight: 600; }
+			.ioec-advanced { background: #fff; border: 1px solid #d9deeb; border-radius: 10px; padding: 16px 20px; margin: 18px 0; }
+			.ioec-advanced[open] { padding-bottom: 22px; }
+			.ioec-advanced-content { max-width: 850px; padding-top: 12px; }
+			.ioec-advanced-content h2 { margin-top: 24px; }
+			.ioec-feed-toggle { display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; }
+			.ioec-feed-toggle input { margin-top: 5px; }
+			.ioec-provider-details { align-self: center; color: #514bc1; font-size: 12px; }
+			.ioec-provider-unavailable { align-self: center; color: #687084; font-size: 12px; }
+			@media (max-width: 900px) { .ioec-dashboard { grid-template-columns: 1fr; } .ioec-plan-actions { flex-direction: row; flex-wrap: wrap; } }
+			@media (max-width: 760px) { .ioec-credentials { grid-template-columns: 1fr; } .ioec-card, .ioec-panel { padding: 18px; } }
+			@media (max-width: 600px) { .ioec-page-heading { display: block; } .ioec-state { display: inline-block; margin: 0 0 12px; } }
+		' );
 		wp_add_inline_script(
 			'impactone-event-connector-admin',
 			"document.addEventListener('click', async function (event) {
@@ -1303,48 +1357,104 @@ final class ImpactOne_Event_Connector {
 			return;
 		}
 
-		$settings = $this->get_settings();
-		$detected = $this->is_eventprime_available();
-		$tec_detected = $this->is_tec_available();
-		$em_detected  = $this->is_em_available();
-		$base_url = rest_url( self::REST_NAMESPACE );
+		$settings      = $this->get_settings();
+		$detected      = $this->is_eventprime_available();
+		$tec_detected  = $this->is_tec_available();
+		$em_detected   = $this->is_em_available();
+		$provider      = $this->active_provider();
+		$has_workspace = ! empty( $settings['workspace_api_key'] ) && ! empty( $settings['workspace_secret_key'] );
+		$has_legacy    = ! empty( $settings['api_key'] ) && ! empty( $settings['secret_key'] );
+		$has_credentials = $has_workspace || $has_legacy;
+		$feed_enabled  = ! empty( $settings['public_feed_enabled'] );
+		$rest_url      = rest_url( self::REST_NAMESPACE );
+		$is_local_url  = $this->is_local_site_url( $rest_url );
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		$installed_plugins = get_plugins();
+		$provider_catalog  = array(
+			'eventprime'          => array( 'name' => 'EventPrime', 'slug' => 'eventprime-event-calendar-management', 'file' => 'eventprime-event-calendar-management/event-prime.php', 'url' => 'https://wordpress.org/plugins/eventprime-event-calendar-management/' ),
+			'the-events-calendar' => array( 'name' => 'The Events Calendar', 'slug' => 'the-events-calendar', 'file' => 'the-events-calendar/the-events-calendar.php', 'url' => 'https://wordpress.org/plugins/the-events-calendar/' ),
+			'events-manager'      => array( 'name' => 'Events Manager', 'slug' => 'events-manager', 'file' => 'events-manager/events-manager.php', 'url' => 'https://wordpress.org/plugins/events-manager/' ),
+		);
+		foreach ( $provider_catalog as $provider_key => &$provider_plugin ) {
+			if ( isset( $installed_plugins[ $provider_plugin['file'] ] ) ) {
+				$provider_plugin['installed_file'] = $provider_plugin['file'];
+			} else {
+				$in_directory = get_plugins( '/' . $provider_plugin['slug'] );
+				$provider_plugin['installed_file'] = $in_directory ? (string) key( $in_directory ) : '';
+			}
+			$provider_plugin['active'] = $provider_key === $provider || ( $provider_plugin['installed_file'] && function_exists( 'is_plugin_active' ) && is_plugin_active( $provider_plugin['installed_file'] ) );
+		}
+		unset( $provider_plugin );
+		if ( ! $provider ) {
+			$next_body  = __( 'Activate EventPrime, The Events Calendar, or Events Manager so the connector has events to share.', 'impactone-event-connector' );
+			$next_url   = '';
+			$next_link  = '';
+		} elseif ( ! $has_credentials ) {
+			$next_body  = __( 'Paste the API key and secret below, then save your connection.', 'impactone-event-connector' );
+			$next_url   = 'https://impactoneai.com/workspace/knowledge?onechat=api-keys';
+			$next_link  = __( 'Open Workspace API Keys', 'impactone-event-connector' );
+		} elseif ( ! $feed_enabled ) {
+			$next_body  = __( 'Turn on the feed below and save your connection. Event data remains read-only.', 'impactone-event-connector' );
+			$next_url   = '#ioec-enable-feed';
+			$next_link  = __( 'Go to feed setting', 'impactone-event-connector' );
+		} else {
+			$next_body  = __( 'Open Knowledge Base → Sync Website → WordPress Events in ImpactOne, then choose Verify and connect.', 'impactone-event-connector' );
+			$next_url   = 'https://impactoneai.com/workspace/knowledge';
+			$next_link  = __( 'Open ImpactOne Knowledge Base', 'impactone-event-connector' );
+		}
+		$current_step = ! $provider ? 1 : ( ! $has_credentials ? 2 : ( ! $feed_enabled ? 3 : 4 ) );
+		$provider_status   = $provider ? sprintf( __( '%s is active', 'impactone-event-connector' ), $provider_catalog[ $provider ]['name'] ?? $provider ) : __( 'Install or activate a supported events plugin', 'impactone-event-connector' );
+		$credential_status = $has_credentials ? __( 'Keys saved', 'impactone-event-connector' ) : __( 'Add the API key and secret', 'impactone-event-connector' );
+		$feed_status       = $feed_enabled ? __( 'Feed enabled', 'impactone-event-connector' ) : __( 'Turn on the feed and save', 'impactone-event-connector' );
+		$verify_status     = $feed_enabled && $has_credentials && $provider ? __( 'Ready for verification', 'impactone-event-connector' ) : __( 'Available after the steps above', 'impactone-event-connector' );
+		if ( $is_local_url && 4 === $current_step ) {
+			$next_body     = __( 'ImpactOne cannot reach the current REST URL. Use public HTTPS staging, or configure a secure HTTPS tunnel and set its public hostname as the WordPress Site URL.', 'impactone-event-connector' );
+			$next_url      = '';
+			$next_link     = '';
+			$verify_status = __( 'Waiting for a public HTTPS URL', 'impactone-event-connector' );
+		}
 		?>
-		<div class="wrap">
-			<h1><?php echo esc_html__( 'ImpactOne Event Connector', 'impactone-event-connector' ); ?></h1>
-			<p><?php echo esc_html__( 'Connect public EventPrime, The Events Calendar or Events Manager event information to ImpactOne. Visitors will continue to the event’s existing page and checkout to book.', 'impactone-event-connector' ); ?></p>
-
-			<table class="widefat striped" style="max-width: 760px; margin: 1rem 0;">
-				<tbody>
-				<tr>
-					<th scope="row"><?php echo esc_html__( 'EventPrime', 'impactone-event-connector' ); ?></th>
-					<td><?php echo $detected ? esc_html__( 'Detected', 'impactone-event-connector' ) : esc_html__( 'Not detected. Activate EventPrime to enable the feed.', 'impactone-event-connector' ); ?></td>
-				</tr>
-				<tr>
-					<th scope="row"><?php echo esc_html__( 'The Events Calendar', 'impactone-event-connector' ); ?></th>
-					<td><?php echo $tec_detected ? esc_html__( 'Detected', 'impactone-event-connector' ) : esc_html__( 'Not detected', 'impactone-event-connector' ); ?></td>
-				</tr>
-				<tr>
-					<th scope="row"><?php echo esc_html__( 'Event Tickets', 'impactone-event-connector' ); ?></th>
-					<td><?php echo $this->is_tec_ticketing_available() ? esc_html__( 'Detected. Bookings from chat can be used with The Events Calendar.', 'impactone-event-connector' ) : esc_html__( 'Not detected, or Tickets Commerce is off', 'impactone-event-connector' ); ?></td>
-				</tr>
-				<tr>
-					<th scope="row"><?php echo esc_html__( 'Events Manager', 'impactone-event-connector' ); ?></th>
-					<td><?php echo $em_detected ? ( $this->is_em_booking_available() ? esc_html__( 'Detected, with bookings on', 'impactone-event-connector' ) : esc_html__( 'Detected, with bookings off', 'impactone-event-connector' ) ) : esc_html__( 'Not detected', 'impactone-event-connector' ); ?></td>
-				</tr>
-				<tr>
-					<th scope="row"><?php echo esc_html__( 'Status endpoint', 'impactone-event-connector' ); ?></th>
-					<td><code><?php echo esc_html( trailingslashit( $base_url ) . 'status' ); ?></code></td>
-				</tr>
-				<tr>
-					<th scope="row"><?php echo esc_html__( 'Events endpoint', 'impactone-event-connector' ); ?></th>
-					<td><code><?php echo esc_html( trailingslashit( $base_url ) . 'events' ); ?></code></td>
-				</tr>
-				<tr>
-					<th scope="row"><?php echo esc_html__( 'API credentials', 'impactone-event-connector' ); ?></th>
-					<td><?php echo ( ! empty( $settings['api_key'] ) && ! empty( $settings['secret_key'] ) ) || ( ! empty( $settings['workspace_api_key'] ) && ! empty( $settings['workspace_secret_key'] ) ) ? esc_html__( 'Configured', 'impactone-event-connector' ) : esc_html__( 'Required — generate these in your ImpactOne Workspace.', 'impactone-event-connector' ); ?></td>
-				</tr>
-				</tbody>
-			</table>
+		<div class="wrap ioec-setup">
+			<div class="ioec-page-heading">
+				<div><span class="ioec-eyebrow"><?php echo esc_html__( 'Event data connection', 'impactone-event-connector' ); ?></span><h1><?php echo esc_html__( 'ImpactOne Events', 'impactone-event-connector' ); ?></h1>
+				<p class="ioec-intro"><?php echo esc_html__( 'Connect your event calendar, add your Workspace credentials, and verify the feed in ImpactOne.', 'impactone-event-connector' ); ?></p></div>
+				<span class="ioec-state <?php echo $is_local_url ? 'is-local' : ( $feed_enabled && $provider && $has_credentials ? 'is-ready' : '' ); ?>"><?php echo $is_local_url ? esc_html__( 'Local URL', 'impactone-event-connector' ) : ( $feed_enabled && $provider && $has_credentials ? esc_html__( 'Ready to verify', 'impactone-event-connector' ) : esc_html__( 'Setup needed', 'impactone-event-connector' ) ); ?></span>
+			</div>
+			<div class="ioec-dashboard">
+				<section class="ioec-card ioec-connection-card">
+					<h2><?php echo esc_html__( 'Connection setup', 'impactone-event-connector' ); ?></h2>
+					<ol class="ioec-checklist" aria-label="<?php echo esc_attr__( 'Connection setup checklist', 'impactone-event-connector' ); ?>">
+						<li class="<?php echo $provider ? 'is-done' : ( 1 === $current_step ? 'is-current' : '' ); ?>"><span class="ioec-checkmark" aria-hidden="true"><?php echo $provider ? '✓' : '1'; ?></span><div><strong><?php echo esc_html__( 'Connect an events plugin', 'impactone-event-connector' ); ?></strong><p><?php echo esc_html( $provider_status ); ?></p><?php if ( 1 === $current_step ) : ?><p class="ioec-step-detail"><?php echo esc_html( $next_body ); ?></p><div class="ioec-step-action"><?php foreach ( $provider_catalog as $provider_plugin ) : ?><?php if ( $provider_plugin['active'] ) { continue; } ?><?php
+							if ( $provider_plugin['installed_file'] && current_user_can( 'activate_plugin', $provider_plugin['installed_file'] ) ) {
+								$provider_action_url   = wp_nonce_url( add_query_arg( array( 'action' => 'activate', 'plugin' => $provider_plugin['installed_file'] ), self_admin_url( 'plugins.php' ) ), 'activate-plugin_' . $provider_plugin['installed_file'] );
+								$provider_action_label = sprintf( __( 'Activate %s', 'impactone-event-connector' ), $provider_plugin['name'] );
+							} elseif ( $provider_plugin['installed_file'] ) {
+								$provider_action_url   = '';
+								$provider_action_label = sprintf( __( '%s installed', 'impactone-event-connector' ), $provider_plugin['name'] );
+							} elseif ( current_user_can( 'install_plugins' ) ) {
+								$provider_action_url   = wp_nonce_url( add_query_arg( array( 'action' => 'install-plugin', 'plugin' => $provider_plugin['slug'], 'from' => 'plugins' ), self_admin_url( 'update.php' ) ), 'install-plugin_' . $provider_plugin['slug'] );
+								$provider_action_label = sprintf( __( 'Install %s', 'impactone-event-connector' ), $provider_plugin['name'] );
+							} else {
+								$provider_action_url   = '';
+								$provider_action_label = sprintf( __( 'Ask an admin to install %s', 'impactone-event-connector' ), $provider_plugin['name'] );
+							}
+						?><?php if ( '' !== $provider_action_url ) : ?><a class="button" href="<?php echo esc_url( $provider_action_url ); ?>"><?php echo esc_html( $provider_action_label ); ?></a><?php else : ?><span class="ioec-provider-unavailable"><?php echo esc_html( $provider_action_label ); ?></span><?php endif; ?><a class="ioec-provider-details" href="<?php echo esc_url( $provider_plugin['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Details', 'impactone-event-connector' ); ?></a><?php endforeach; ?></div><?php endif; ?></div></li>
+						<li class="<?php echo $has_credentials ? 'is-done' : ( 2 === $current_step ? 'is-current' : '' ); ?>"><span class="ioec-checkmark" aria-hidden="true"><?php echo $has_credentials ? '✓' : '2'; ?></span><div><strong><?php echo esc_html__( 'Add Workspace keys', 'impactone-event-connector' ); ?></strong><p><?php echo esc_html( $credential_status ); ?></p><?php if ( 2 === $current_step ) : ?><p class="ioec-step-detail"><?php echo esc_html( $next_body ); ?></p><div class="ioec-step-action"><a class="button" href="<?php echo esc_url( $next_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $next_link ); ?></a></div><?php endif; ?></div></li>
+						<li class="<?php echo $feed_enabled && $has_credentials && $provider ? 'is-done' : ( 3 === $current_step ? 'is-current' : '' ); ?>"><span class="ioec-checkmark" aria-hidden="true"><?php echo $feed_enabled && $has_credentials && $provider ? '✓' : '3'; ?></span><div><strong><?php echo esc_html__( 'Enable the event feed', 'impactone-event-connector' ); ?></strong><p><?php echo esc_html( $feed_status ); ?></p><?php if ( 3 === $current_step ) : ?><p class="ioec-step-detail"><?php echo esc_html( $next_body ); ?></p><div class="ioec-step-action"><a class="button" href="#ioec-enable-feed"><?php echo esc_html( $next_link ); ?></a></div><?php endif; ?></div></li>
+						<li class="<?php echo 4 === $current_step ? 'is-current' : ''; ?>"><span class="ioec-checkmark" aria-hidden="true">4</span><div><strong><?php echo esc_html__( 'Verify in ImpactOne', 'impactone-event-connector' ); ?></strong><p><?php echo esc_html( $verify_status ); ?></p><?php if ( 4 === $current_step && $is_local_url ) : ?><p class="ioec-local-note"><strong><?php echo esc_html__( 'ImpactOne cannot reach this local URL:', 'impactone-event-connector' ); ?></strong> <code><?php echo esc_html( $rest_url ); ?></code><br /><?php echo esc_html( $next_body ); ?></p><?php elseif ( 4 === $current_step ) : ?><p class="ioec-step-detail"><?php echo esc_html( $next_body ); ?></p><div class="ioec-step-action"><a class="button" href="<?php echo esc_url( $next_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $next_link ); ?></a></div><?php endif; ?></div></li>
+					</ol>
+				</section>
+				<section class="ioec-card ioec-plan-card">
+					<h2><?php echo esc_html__( 'Workspace account', 'impactone-event-connector' ); ?></h2>
+					<p><?php echo esc_html__( 'See your active plan and remaining credits, or compare options in your ImpactOne Workspace.', 'impactone-event-connector' ); ?></p>
+					<div class="ioec-plan-actions">
+						<a class="button button-primary" href="https://impactoneai.com/pricing" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Compare plans', 'impactone-event-connector' ); ?></a>
+						<a class="button" href="https://impactoneai.com/workspace/knowledge" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Open Workspace', 'impactone-event-connector' ); ?></a>
+					</div>
+				</section>
+			</div>
 
 			<form action="options.php" method="post">
 				<?php settings_fields( 'impactone_event_connector' ); ?>
@@ -1354,77 +1464,53 @@ final class ImpactOne_Event_Connector {
 					'the-events-calendar' => $tec_detected ? __( 'The Events Calendar', 'impactone-event-connector' ) : '',
 					'events-manager'      => $em_detected ? __( 'Events Manager', 'impactone-event-connector' ) : '',
 				) );
-				$current_plugin = $this->active_provider();
 				?>
-				<?php if ( count( $plugin_choices ) > 1 ) : ?>
-					<h2><?php echo esc_html__( 'Events plugin', 'impactone-event-connector' ); ?></h2>
-					<p><?php echo esc_html__( 'More than one events plugin is active. Choose which one ImpactOne reads events from.', 'impactone-event-connector' ); ?></p>
-					<p>
-						<?php foreach ( $plugin_choices as $plugin_value => $plugin_label ) : ?>
-							<label><input type="radio" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[provider]" value="<?php echo esc_attr( $plugin_value ); ?>" <?php checked( $plugin_value, $current_plugin ); ?> /> <?php echo esc_html( $plugin_label ); ?></label><br />
-						<?php endforeach; ?>
-					</p>
-					<p class="description"><?php echo esc_html__( 'With The Events Calendar, bookings from chat and booking lookup need the Event Tickets plugin. Chat books free tickets and free RSVPs; paid tickets stay on the event page.', 'impactone-event-connector' ); ?></p>
-					<p class="description"><?php echo esc_html__( 'With Events Manager, chat books free tickets only, following its approval, guest booking and cancellation settings. Paid tickets stay on the event page.', 'impactone-event-connector' ); ?></p>
-				<?php endif; ?>
-				<p><?php echo esc_html__( 'Paste the API key and secret from the ImpactOne WordPress Events connector. Both values are required to authorize feed requests.', 'impactone-event-connector' ); ?></p>
-				<p>
-					<label for="impactone-event-api-key"><strong><?php echo esc_html__( 'ImpactOne API key', 'impactone-event-connector' ); ?></strong></label><br />
-					<input class="regular-text" id="impactone-event-api-key" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[api_key]" type="text" autocomplete="off" value="<?php echo esc_attr( $settings['api_key'] ); ?>" />
-					<button class="button" type="button" data-impactone-copy="impactone-event-api-key"><?php echo esc_html__( 'Copy', 'impactone-event-connector' ); ?></button>
-				</p>
-				<p>
-					<label for="impactone-event-secret-key"><strong><?php echo esc_html__( 'ImpactOne secret key', 'impactone-event-connector' ); ?></strong></label><br />
-					<input class="regular-text" id="impactone-event-secret-key" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[secret_key]" type="password" autocomplete="new-password" value="<?php echo esc_attr( $settings['secret_key'] ); ?>" />
-					<button class="button" type="button" data-impactone-reveal="impactone-event-secret-key" aria-label="<?php echo esc_attr__( 'Show or hide the secret key', 'impactone-event-connector' ); ?>" aria-pressed="false"><?php echo esc_html__( 'Show', 'impactone-event-connector' ); ?></button>
-					<button class="button" type="button" data-impactone-copy="impactone-event-secret-key"><?php echo esc_html__( 'Copy', 'impactone-event-connector' ); ?></button>
-				</p>
-				<p class="description"><?php echo esc_html__( 'Only WordPress administrators can view or copy these credentials. The secret is masked until you choose Show.', 'impactone-event-connector' ); ?></p>
-				<h2><?php echo esc_html__( 'Workspace API credentials', 'impactone-event-connector' ); ?></h2>
-				<p><?php echo esc_html__( 'Optional: add the API key and secret from ImpactOne → Knowledge → OneChat → API Keys. This lets integrations use one credential pair for the whole Workspace. Existing connector credentials continue to work alongside these.', 'impactone-event-connector' ); ?></p>
-				<p>
-					<label for="impactone-event-workspace-api-key"><strong><?php echo esc_html__( 'Workspace API key', 'impactone-event-connector' ); ?></strong></label><br />
-					<input class="regular-text" id="impactone-event-workspace-api-key" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[workspace_api_key]" type="text" autocomplete="off" value="<?php echo esc_attr( $settings['workspace_api_key'] ?? '' ); ?>" />
-					<button class="button" type="button" data-impactone-copy="impactone-event-workspace-api-key"><?php echo esc_html__( 'Copy', 'impactone-event-connector' ); ?></button>
-				</p>
-				<p>
-					<label for="impactone-event-workspace-secret-key"><strong><?php echo esc_html__( 'Workspace secret key', 'impactone-event-connector' ); ?></strong></label><br />
-					<input class="regular-text" id="impactone-event-workspace-secret-key" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[workspace_secret_key]" type="password" autocomplete="new-password" value="<?php echo esc_attr( $settings['workspace_secret_key'] ?? '' ); ?>" />
-					<button class="button" type="button" data-impactone-reveal="impactone-event-workspace-secret-key" aria-label="<?php echo esc_attr__( 'Show or hide the Workspace secret key', 'impactone-event-connector' ); ?>" aria-pressed="false"><?php echo esc_html__( 'Show', 'impactone-event-connector' ); ?></button>
-					<button class="button" type="button" data-impactone-copy="impactone-event-workspace-secret-key"><?php echo esc_html__( 'Copy', 'impactone-event-connector' ); ?></button>
-				</p>
-				<p class="description"><?php echo esc_html__( 'Leave these fields blank to keep the saved Workspace credentials. Rotating the Workspace pair in ImpactOne requires updating these values here.', 'impactone-event-connector' ); ?></p>
-				<label>
-					<input type="checkbox" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[public_feed_enabled]" value="1" <?php checked( ! empty( $settings['public_feed_enabled'] ) ); ?> />
-					<?php echo esc_html__( 'Enable the authenticated, read-only event feed', 'impactone-event-connector' ); ?>
-				</label>
-				<p><label><input type="checkbox" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[booking_lookup_enabled]" value="1" <?php checked( ! empty( $settings['booking_lookup_enabled'] ) ); ?> /> <?php echo esc_html__( 'Allow customers to look up their bookings after email verification', 'impactone-event-connector' ); ?></label></p>
-				<p class="description"><?php echo esc_html__( 'ImpactOne sends a one-time code to the email stored on the matching EventPrime booking. Booking details are returned only after the customer verifies the code.', 'impactone-event-connector' ); ?></p>
-				<?php if ( $em_detected ) : ?><p class="description"><?php echo esc_html__( 'With Events Manager, the code goes to the email on the Events Manager booking: the account email, or the email a guest booked with.', 'impactone-event-connector' ); ?></p><?php endif; ?>
-				<p><label for="impactone-event-custom-meta-keys"><strong><?php echo esc_html__( 'Public custom event fields (optional)', 'impactone-event-connector' ); ?></strong></label><br /><textarea class="large-text code" id="impactone-event-custom-meta-keys" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[custom_meta_keys]" rows="5" placeholder="event_accessibility\nevent_age_limit"><?php echo esc_textarea( implode( "\n", $settings['custom_meta_keys'] ?? array() ) ); ?></textarea></p>
-				<p><label><input type="checkbox" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[include_all_meta]" value="1" <?php checked( ! empty( $settings['include_all_meta'] ) ); ?> /> <?php echo esc_html__( 'Send all public event fields automatically', 'impactone-event-connector' ); ?></label></p>
-				<p class="description"><?php echo esc_html__( 'Includes every event meta field that is not private (names starting with an underscore) and does not look like a password, token, email, phone or contact detail. Turn this off to send only the fields listed above.', 'impactone-event-connector' ); ?></p>
-				<h2><?php echo esc_html__( 'Bookings from chat', 'impactone-event-connector' ); ?></h2>
-				<p><label><input type="checkbox" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[booking_create_enabled]" value="1" <?php checked( ! empty( $settings['booking_create_enabled'] ) ); ?> /> <?php echo esc_html__( 'Allow ImpactOne to create bookings from chat', 'impactone-event-connector' ); ?></label></p>
-				<p class="description"><?php echo esc_html__( 'Free tickets are confirmed at once. Paid tickets are saved as Pending, the same way the EventPrime booking API does, and you mark them paid in EventPrime. EventPrime capacity and booking limits still apply. With Event Tickets, only free tickets and free RSVPs are booked from chat, and a free booking can be cancelled from chat after email verification until the event ends.', 'impactone-event-connector' ); ?></p>
-				<?php if ( $em_detected ) : ?><p class="description"><?php echo esc_html__( 'With Events Manager, only free tickets are booked from chat, with its own approval, space and cut-off rules; paid tickets stay on the event page. An email without an account books as a guest when Events Manager accepts guest bookings, unless you choose below to create an account. A free booking can be cancelled from chat when Events Manager lets the booker cancel it.', 'impactone-event-connector' ); ?></p><?php endif; ?>
-				<p><label for="impactone-booking-account-mode"><strong><?php echo esc_html__( 'When the email has no WordPress account', 'impactone-event-connector' ); ?></strong></label><br />
-				<select id="impactone-booking-account-mode" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[booking_create_account_mode]">
-					<option value="existing" <?php selected( 'create' !== ( $settings['booking_create_account_mode'] ?? 'existing' ) ); ?>><?php echo esc_html__( 'Do not book (an existing account is required)', 'impactone-event-connector' ); ?></option>
-					<option value="create" <?php selected( 'create' === ( $settings['booking_create_account_mode'] ?? 'existing' ) ); ?>><?php echo esc_html__( 'Create a subscriber account and book', 'impactone-event-connector' ); ?></option>
-				</select></p>
-				<p class="description"><?php echo esc_html__( 'Enter up to 20 exact WordPress event meta keys, one per line. Only these selected fields are sent to ImpactOne. Do not select private or personal information.', 'impactone-event-connector' ); ?></p>
-				<p class="description"><?php echo esc_html__( 'Only published event details and visible ticket information are returned in the event feed. Booking details use a separate, optional email verification flow.', 'impactone-event-connector' ); ?></p>
-				<h2><?php echo esc_html__( 'Contact enquiries', 'impactone-event-connector' ); ?></h2>
-				<p><label><input type="checkbox" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[contact_enabled]" value="1" <?php checked( ! empty( $settings['contact_enabled'] ) ); ?> /> <?php echo esc_html__( 'Allow ImpactOne to send event enquiries through this site', 'impactone-event-connector' ); ?></label></p>
-				<p><label for="impactone-contact-email"><strong><?php echo esc_html__( 'Notification recipient override', 'impactone-event-connector' ); ?></strong></label><br /><input class="regular-text" id="impactone-contact-email" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[contact_email]" type="email" value="<?php echo esc_attr( $settings['contact_email'] ); ?>" /></p>
-				<p class="description"><?php echo esc_html__( 'Leave blank to use EventPrime’s Admin Recipient, then the WordPress administrator email. The visitor’s email is used for replies.', 'impactone-event-connector' ); ?></p>
-				<?php if ( $em_detected ) : ?><p class="description"><?php echo esc_html__( 'With Events Manager, a copy also goes to the event’s organizer, or to its contact person when organizers are off.', 'impactone-event-connector' ); ?></p><?php endif; ?>
-				<?php submit_button(); ?>
-			</form>
+				<div class="ioec-panel">
+					<h2><?php echo esc_html__( 'Workspace API credentials', 'impactone-event-connector' ); ?></h2>
+					<p class="ioec-credential-note"><?php echo esc_html__( 'Paste the active key and secret for this Workspace. The secret stays on your WordPress server and is never added to visitor pages.', 'impactone-event-connector' ); ?></p>
+					<div class="ioec-credentials">
+						<div class="ioec-field"><label for="impactone-event-workspace-api-key"><?php echo esc_html__( 'API key', 'impactone-event-connector' ); ?></label>
+						<input class="regular-text" id="impactone-event-workspace-api-key" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[workspace_api_key]" type="text" autocomplete="off" value="<?php echo esc_attr( $settings['workspace_api_key'] ?? '' ); ?>" />
+						<button class="button" type="button" data-impactone-copy="impactone-event-workspace-api-key"><?php echo esc_html__( 'Copy', 'impactone-event-connector' ); ?></button></div>
+						<div class="ioec-field"><label for="impactone-event-workspace-secret-key"><?php echo esc_html__( 'Secret key', 'impactone-event-connector' ); ?></label>
+						<input class="regular-text" id="impactone-event-workspace-secret-key" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[workspace_secret_key]" type="password" autocomplete="new-password" value="<?php echo esc_attr( $settings['workspace_secret_key'] ?? '' ); ?>" />
+						<button class="button" type="button" data-impactone-reveal="impactone-event-workspace-secret-key" aria-label="<?php echo esc_attr__( 'Show or hide the Workspace secret key', 'impactone-event-connector' ); ?>" aria-pressed="false"><?php echo esc_html__( 'Show', 'impactone-event-connector' ); ?></button>
+						<button class="button" type="button" data-impactone-copy="impactone-event-workspace-secret-key"><?php echo esc_html__( 'Copy', 'impactone-event-connector' ); ?></button></div>
+					</div>
+					<p class="description"><?php echo esc_html__( 'Leave a saved value unchanged to keep it. If you regenerate the Workspace pair, replace both values here.', 'impactone-event-connector' ); ?></p>
+					<details class="ioec-legacy"><summary><?php echo esc_html__( 'Using older connector-specific keys?', 'impactone-event-connector' ); ?></summary>
+						<p><?php echo esc_html__( 'These optional keys still work. Workspace keys are recommended for new connections.', 'impactone-event-connector' ); ?></p>
+						<div class="ioec-credentials">
+							<div class="ioec-field"><label for="impactone-event-api-key"><?php echo esc_html__( 'Connector API key', 'impactone-event-connector' ); ?></label><input class="regular-text" id="impactone-event-api-key" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[api_key]" type="text" autocomplete="off" value="<?php echo esc_attr( $settings['api_key'] ); ?>" /><button class="button" type="button" data-impactone-copy="impactone-event-api-key"><?php echo esc_html__( 'Copy', 'impactone-event-connector' ); ?></button></div>
+							<div class="ioec-field"><label for="impactone-event-secret-key"><?php echo esc_html__( 'Connector secret key', 'impactone-event-connector' ); ?></label><input class="regular-text" id="impactone-event-secret-key" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[secret_key]" type="password" autocomplete="new-password" value="<?php echo esc_attr( $settings['secret_key'] ); ?>" /><button class="button" type="button" data-impactone-reveal="impactone-event-secret-key" aria-label="<?php echo esc_attr__( 'Show or hide the secret key', 'impactone-event-connector' ); ?>" aria-pressed="false"><?php echo esc_html__( 'Show', 'impactone-event-connector' ); ?></button><button class="button" type="button" data-impactone-copy="impactone-event-secret-key"><?php echo esc_html__( 'Copy', 'impactone-event-connector' ); ?></button></div>
+						</div>
+					</details>
+		<label class="ioec-feed-toggle" id="ioec-enable-feed"><input type="checkbox" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[public_feed_enabled]" value="1" <?php checked( $feed_enabled ); ?> /><span><strong><?php echo esc_html__( 'Enable the event feed', 'impactone-event-connector' ); ?></strong><br /><span class="description"><?php echo esc_html__( 'ImpactOne can read published event details. This does not publish or change events.', 'impactone-event-connector' ); ?></span></span></label>
+					<?php submit_button( __( 'Save connection', 'impactone-event-connector' ) ); ?>
+				</div>
 
-			<h2><?php echo esc_html__( 'Example', 'impactone-event-connector' ); ?></h2>
-			<p><code><?php echo esc_html( trailingslashit( $base_url ) . 'events?after=2026-11-01&before=2026-11-30&per_page=20' ); ?></code></p>
+				<details class="ioec-advanced"><summary><?php echo esc_html__( 'Advanced event and booking settings', 'impactone-event-connector' ); ?></summary>
+				<div class="ioec-advanced-content">
+					<?php if ( count( $plugin_choices ) > 1 ) : ?>
+						<h2><?php echo esc_html__( 'Event source', 'impactone-event-connector' ); ?></h2>
+						<p><?php echo esc_html__( 'Choose which active events plugin ImpactOne reads from.', 'impactone-event-connector' ); ?></p>
+						<?php foreach ( $plugin_choices as $plugin_value => $plugin_label ) : ?>
+							<label><input type="radio" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[provider]" value="<?php echo esc_attr( $plugin_value ); ?>" <?php checked( $plugin_value, $provider ); ?> /> <?php echo esc_html( $plugin_label ); ?></label><br />
+						<?php endforeach; ?>
+					<?php endif; ?>
+					<p><label><input type="checkbox" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[booking_lookup_enabled]" value="1" <?php checked( ! empty( $settings['booking_lookup_enabled'] ) ); ?> /> <?php echo esc_html__( 'Allow customers to look up bookings after email verification', 'impactone-event-connector' ); ?></label></p>
+					<p class="description"><?php echo esc_html__( 'Verification codes are sent to the email stored with the booking. Booking details are shown only after the visitor confirms the code.', 'impactone-event-connector' ); ?></p>
+					<p><label for="impactone-event-custom-meta-keys"><strong><?php echo esc_html__( 'Public custom event fields', 'impactone-event-connector' ); ?></strong></label><br /><textarea class="large-text code" id="impactone-event-custom-meta-keys" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[custom_meta_keys]" rows="4" placeholder="event_accessibility\nevent_age_limit"><?php echo esc_textarea( implode( "\n", $settings['custom_meta_keys'] ?? array() ) ); ?></textarea></p>
+					<p><label><input type="checkbox" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[include_all_meta]" value="1" <?php checked( ! empty( $settings['include_all_meta'] ) ); ?> /> <?php echo esc_html__( 'Include all public event fields', 'impactone-event-connector' ); ?></label></p>
+					<h2><?php echo esc_html__( 'Bookings from chat', 'impactone-event-connector' ); ?></h2>
+					<p><label><input type="checkbox" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[booking_create_enabled]" value="1" <?php checked( ! empty( $settings['booking_create_enabled'] ) ); ?> /> <?php echo esc_html__( 'Allow bookings from chat', 'impactone-event-connector' ); ?></label></p>
+					<p class="description"><?php echo esc_html__( 'Ticket availability, approval and payment rules depend on the connected event plugin. Paid tickets may need to use the event page checkout.', 'impactone-event-connector' ); ?></p>
+					<p><label for="impactone-booking-account-mode"><strong><?php echo esc_html__( 'When the email has no WordPress account', 'impactone-event-connector' ); ?></strong></label><br /><select id="impactone-booking-account-mode" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[booking_create_account_mode]"><option value="existing" <?php selected( 'create' !== ( $settings['booking_create_account_mode'] ?? 'existing' ) ); ?>><?php echo esc_html__( 'Require an existing account', 'impactone-event-connector' ); ?></option><option value="create" <?php selected( 'create' === ( $settings['booking_create_account_mode'] ?? 'existing' ) ); ?>><?php echo esc_html__( 'Create a subscriber account and book', 'impactone-event-connector' ); ?></option></select></p>
+					<h2><?php echo esc_html__( 'Contact enquiries', 'impactone-event-connector' ); ?></h2>
+					<p><label><input type="checkbox" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[contact_enabled]" value="1" <?php checked( ! empty( $settings['contact_enabled'] ) ); ?> /> <?php echo esc_html__( 'Allow event enquiries through this site', 'impactone-event-connector' ); ?></label></p>
+					<p><label for="impactone-contact-email"><strong><?php echo esc_html__( 'Notification recipient', 'impactone-event-connector' ); ?></strong></label><br /><input class="regular-text" id="impactone-contact-email" name="<?php echo esc_attr( IMPACTONE_EVENT_CONNECTOR_OPTION ); ?>[contact_email]" type="email" value="<?php echo esc_attr( $settings['contact_email'] ); ?>" /></p>
+				</div></details>
+			</form>
 		</div>
 		<?php
 	}
@@ -1467,6 +1553,22 @@ final class ImpactOne_Event_Connector {
 
 	private function is_eventprime_available() {
 		return post_type_exists( 'em_event' ) && class_exists( 'Eventprime_Basic_Functions' );
+	}
+
+	/** Whether the REST endpoint uses a host that is only local or privately routed. */
+	private function is_local_site_url( $url ) {
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+		if ( ! is_string( $host ) || '' === $host ) {
+			return false;
+		}
+		$host = strtolower( rtrim( trim( $host, '[]' ), '.' ) );
+		if ( 'localhost' === $host || preg_match( '/\.(?:localhost|local|test|invalid|example|internal|lan|home\.arpa)$/i', $host ) ) {
+			return true;
+		}
+		if ( filter_var( $host, FILTER_VALIDATE_IP ) ) {
+			return false === filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
+		}
+		return false;
 	}
 
 	private function get_settings() {

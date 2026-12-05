@@ -3,7 +3,7 @@ Contributors: impactoneai
 Tags: events, eventprime, the events calendar, events manager, ai, connector
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 0.12.3
+Stable tag: 0.12.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,17 @@ The normalized event schema includes IDs, title, description, start/end times, t
 * No API secret is embedded in a visitor's browser.
 
 == Changelog ==
+
+= 0.12.5 =
+* Streamline the settings screen around key setup, feed activation, and ImpactOne verification.
+* Move optional event, booking, and contact controls into advanced settings.
+* Add plan and credit links to the ImpactOne account and pricing pages.
+* Offer one-click WordPress.org install actions for supported event plugins when none is active.
+* Explain when a local or private site URL cannot be reached by ImpactOne.
+
+= 0.12.4 =
+* Redesign the settings page around the plan-first Workspace API key setup flow.
+* Keep older connector-specific credentials available for existing installations.
 
 = 0.12.3 =
 * Events Manager only: an email without an account books as a guest when Events Manager accepts guest bookings (an account is created only when the connector setting says so).
