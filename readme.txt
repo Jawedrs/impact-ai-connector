@@ -3,7 +3,7 @@ Contributors: impactoneai
 Tags: events, eventprime, the events calendar, events manager, ai, connector
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 0.13.5
+Stable tag: 0.13.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,9 @@ The normalized event schema includes IDs, title, description, start/end times, t
 * No API secret is embedded in a visitor's browser.
 
 == Changelog ==
+
+= 0.13.6 =
+* Add a subtle panel background to connection progress and increase its typography.
 
 = 0.13.5 =
 * Replace widely spaced step circles with a compact four-segment setup tracker.
